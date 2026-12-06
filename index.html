@@ -257,7 +257,8 @@ const last=step>=st.length;
 out(`<button onclick="planet(${d.p})">← ${PL[d.p-1][1]}</button><div class="card"><h2>${d.id}. ${d.n}</h2><span class="fm big">${d.f}</span>${last?`<p class="tutor">جاهز؟ سؤالان سريعان للتأكد أنك فهمت.</p><button class="go" onclick="chk(${id})">اختبر فهمك (+15)</button>`:`<small>الخطوة ${step+1} من ${st.length}</small><div class="bar"><i style="width:${(step+1)/st.length*100}%"></i></div><h3>${st[step][0]}</h3><p class="tutor">${st[step][1]}</p><div class="row"><button onclick="lesson(${id},${step-1<0?0:step-1})">السابق</button><button class="go" onclick="lesson(${id},${step+1})">${step==st.length-1?"إنهاء الشرح":"التالي"}</button></div>`}</div>`)}
 function chk(id){run([mk(id,"f"),mk(id,G[id]?"n":"u")],"p",r=>{S.seen[id]=1;add(15);sum(r,()=>planet(BY[id].p))})}
 function prac(p,id){const ids=id?[id]:pls(p).map(d=>d.id);run(session(ids,id?5:8),"p",r=>sum(r,()=>id?planet(BY[id].p):planet(p)))}
-function sum(r,back){const ok=r.filter(x=>x.ok).length;out(`<div class="card"><h2>${ok==r.length?"🎉 ممتاز":"أحسنت، كمّل"}</h2><p>أجبت ${ok} من ${r.length} من المحاولة الأولى. الإتقان يزيد فقط بالإجابة الصحيحة من أول مرة.</p><button class="go" onclick="(${back.toString()})()">رجوع</button></div>`)}
+let BK=()=>home();
+function sum(r,back){BK=back;const ok=r.filter(x=>x.ok).length;out(`<div class="card"><h2>${ok==r.length?"🎉 ممتاز":"أحسنت، كمّل"}</h2><p>أجبت ${ok} من ${r.length} من المحاولة الأولى. الإتقان يزيد فقط بالإجابة الصحيحة من أول مرة.</p><button class="go" onclick="BK()">رجوع</button></div>`)}
 function diag(){const qs=[];PL.forEach(p=>sh(pls(p[0])).slice(0,2).forEach(d=>qs.push(mk(d.id,"u"))));
 run(qs,"d",r=>{const sc={};PL.forEach(p=>{const x=r.filter(y=>y.q.id&&BY[y.q.id].p==p[0]);sc[p[0]]=Math.round(x.filter(y=>y.ok).length/x.length*100)});S.dp=sc;S.diag=1;add(20);
 const w=PL.slice().sort((a,b)=>sc[a[0]]-sc[b[0]])[0];
@@ -275,3 +276,4 @@ home();
 </script>
 </body>
 </html>
+
